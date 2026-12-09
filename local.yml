@@ -25,7 +25,7 @@
         autoremove: yes
         
 
-   - name: Remove file (delete file)
-     ansible.builtin.file:
-       path: /etc/foo.txt
-       state: absent
+    - name: Remove file (delete file)
+      ansible.builtin.file:
+        path: /etc/foo.txt
+        state: absent
