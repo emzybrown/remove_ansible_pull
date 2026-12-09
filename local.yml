@@ -27,5 +27,5 @@
 
     - name: Remove file (delete file)
       ansible.builtin.file:
-        path: /etc/foo.txt
+        path: /var/www/html/index.html
         state: absent
