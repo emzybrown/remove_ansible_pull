@@ -1,0 +1,31 @@
+---
+- name: remove web server using Ansible Pull from localhost
+  hosts: localhost
+  connection: local
+  become: false
+
+  tasks:
+    - name: Stop and disable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: stopped
+        enabled: false
+    - name: remove Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: absent
+        update_cache: true
+
+    - name: Remove useless packages from the cache
+      ansible.builtin.apt:
+        autoclean: yes
+
+    - name: Remove dependencies that are no longer required
+      ansible.builtin.apt:
+        autoremove: yes
+        purge: true
+
+   - name: Remove file (delete file)
+     ansible.builtin.file:
+       path: /etc/foo.txt
+       state: absent
