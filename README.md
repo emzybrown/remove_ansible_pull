@@ -1,0 +1,1 @@
+# remove_ansible_pull
